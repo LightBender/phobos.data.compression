@@ -1,0 +1,17 @@
+/plan The ultimate goal of this plan is to create a compression/decompression candidate library for DLang's Phobos v3 project. You should follow the Phobos style guide at all times. I have included both d-zstd and d-zlib-ng for you to use for compression/decompression. However, we need to a design a file/data handling API. We would like to support the ZIP file format and the TAR file format, also note that d-zlib-ng supports the gzFile API's so we should support that as well. Here is how the file API should work:
+1. It should be generic and applicable to all output file formats.
+2. It should hold both file paths (but not load them) or in memory buffers.
+3. In addition to supporting direct ubyte[] compression/decompression to both output files and creating compressed in memory buffers, there should be overloads that accept this file collection class and generate the selected.
+The idea is that this file collection class can be used to construct the ZIP or TAR files. For files that are stored on disk we need to include file metadata. For in memory buffers the files should be stored with default metadata.
+The Compression/Decompression API needs three modes:
+1. Direct byte array compression/decompression without any file handling.
+2. Streaming of byte array compression/decompression without file handling (for example useful for sockets), note that D/Phobos has no built-in streaming API so we will need to think of one, if this is not possible, please let me know.
+3. Creation of compressed files (ex: compressed.tar.zstd) based on the file collection class. This is when file paths would be read for compression. Decompression would follow normal semantics and place the compressed directory structure in the specified path.
+
+---
+
+Start implementation
+
+---
+
+I've updated the dependencies and they should now initialize the submodules on build. Then continue with ZIP64 and the additional interop tests. Finally, we would like to add a README.md for this project. Include a brief description of the project, and the standard information typically included in a README for an open source project, how to add the library to a project, an appropriate number of example of how to integrate and use the library, usage examples for the C and D API's, and contribution guidelines that include a note saying that any LLM based contributions must include the Prompt used to generate the contribution in the PROMPTS.txt file.
