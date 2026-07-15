@@ -10,8 +10,4 @@ The Compression/Decompression API needs three modes:
 
 ---
 
-Start implementation
-
----
-
 I've updated the dependencies and they should now initialize the submodules on build. Then continue with ZIP64 and the additional interop tests. Finally, we would like to add a README.md for this project. Include a brief description of the project, and the standard information typically included in a README for an open source project, how to add the library to a project, an appropriate number of example of how to integrate and use the library, usage examples for the C and D API's, and contribution guidelines that include a note saying that any LLM based contributions must include the Prompt used to generate the contribution in the PROMPTS.txt file.

@@ -4,7 +4,7 @@ authors "Adam Wilson"
 copyright "Copyright © 2026, Adam Wilson"
 license "BSL-1.0"
 
-targetType "library"
+targetType "sourceLibrary"
 
 dependency "d-zstd" version="~>1.0.4"
 dependency "d-zlib-ng" version="~>1.0.3"
